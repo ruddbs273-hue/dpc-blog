@@ -1,0 +1,22 @@
+name: Daily rebuild
+
+# Posts dated in the future (weekend posts uploaded on Friday) stay hidden until the
+# site is rebuilt on or after their date. This rebuilds the site every day just after
+# midnight Korea time so each post appears on its own date.
+
+on:
+  schedule:
+    - cron: "5 15 * * *" # 15:05 UTC = 00:05 KST
+  workflow_dispatch:
+
+permissions:
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

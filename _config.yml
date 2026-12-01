@@ -1,0 +1,36 @@
+title: DPC Guides
+tagline: Spreadsheet guides for small sellers and freelancers
+description: Free, step-by-step spreadsheet guides for small online sellers and freelancers — inventory, product listings, weekly planning and freelance finances, in Excel or Google Sheets.
+author: DPC (Digital Pioneer Company)
+lang: en
+url: https://ruddbs273-hue.github.io
+baseurl: /dpc-blog
+timezone: Asia/Seoul
+permalink: /:title/
+
+store_url: https://dpcompany.gumroad.com
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

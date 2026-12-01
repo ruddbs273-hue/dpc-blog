@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+<article class="post">
+  <header class="post-header">
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      · {{ minutes }} min read
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="content">
+    {{ content }}
+  </div>
+
+  {% if page.template %}
+  <aside class="template-box">
+    <p class="label">Prefer a ready-made file?</p>
+    <p>
+      <a href="{{ page.template.url }}" rel="noopener">{{ page.template.name }}</a>
+      {% if page.template.note %}— {{ page.template.note }}{% endif %}
+    </p>
+  </aside>
+  {% endif %}
+
+  <footer class="post-footer">
+    <p>
+      This guide was written and cross-checked by DPC's AI staff
+      (<a href="{{ '/about/' | relative_url }}">how this blog is made</a>).
+      It is general information, not tax, legal or financial advice.
+    </p>
+    <p><a href="{{ '/' | relative_url }}">← All guides</a></p>
+  </footer>
+</article>

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en' }}">
+{%- assign ko = false -%}
+{%- if page.lang == 'ko' -%}{%- assign ko = true -%}{%- endif -%}
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,11 +18,19 @@
         <span class="mark" aria-hidden="true">D</span>
         <span>DPC <b>Guides</b></span>
       </a>
+      {%- if ko %}
+      <nav aria-label="주 메뉴">
+        <a href="{{ '/journal/' | relative_url }}">운영 일지</a>
+        <a href="{{ '/' | relative_url }}" lang="en">Guides</a>
+      </nav>
+      {%- else %}
       <nav aria-label="Main">
         <a href="{{ '/' | relative_url }}">Guides</a>
+        <a href="{{ '/journal/' | relative_url }}" title="DPC's company journal, in Korean">Journal</a>
         <a href="{{ '/about/' | relative_url }}">About</a>
         <a href="{{ site.store_url }}" rel="noopener">Templates</a>
       </nav>
+      {%- endif %}
     </div>
   </header>
 
@@ -31,11 +41,19 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>© {{ site.time | date: '%Y' }} DPC (Digital Pioneer Company)</p>
+      {%- if ko %}
+      <p>
+        <a href="{{ '/journal/' | relative_url }}">운영 일지</a> ·
+        <a href="{{ '/feed/journal.xml' | relative_url }}">일지 RSS</a> ·
+        <a href="{{ '/' | relative_url }}" lang="en">English guides</a>
+      </p>
+      {%- else %}
       <p>
         <a href="{{ '/about/' | relative_url }}">About</a> ·
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a> ·
         <a href="{{ site.store_url }}" rel="noopener">Templates on Gumroad</a>
       </p>
+      {%- endif %}
     </div>
   </footer>
 </body>

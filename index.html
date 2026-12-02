@@ -10,9 +10,11 @@ layout: default
   </p>
 </section>
 
-{% if site.posts.size > 0 %}
+{%- comment -%} Korean journal posts (journal/_posts/) have their own list at /journal/. {%- endcomment -%}
+{% assign guides = site.posts | where_exp: "post", "post.lang != 'ko'" %}
+{% if guides.size > 0 %}
 <ul class="post-list">
-  {% for post in site.posts %}
+  {% for post in guides %}
   <li>
     <a href="{{ post.url | relative_url }}">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>

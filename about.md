@@ -19,6 +19,9 @@ second agent before publishing. We aim to be accurate and to show our sources, b
 tax or law are general information, not professional advice. Check with a qualified professional
 for your own situation.
 
+We also keep a [company journal]({{ '/journal/' | relative_url }}) in Korean: what the company made and
+sold, what got stuck, and the real numbers.
+
 ## Templates
 
 If you'd rather start from a finished file, our templates are on

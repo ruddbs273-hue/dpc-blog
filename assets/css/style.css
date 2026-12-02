@@ -89,6 +89,9 @@ h1 { font-size: 2.1rem; margin: 0 0 0.75rem; }
 
 .intro { margin-bottom: 2.5rem; }
 .intro p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.intro p + p { margin-top: 0.75rem; }
+.intro .note { font-size: 0.9rem; }
+:lang(ko) { word-break: keep-all; }
 
 /* Post list */
 .post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }

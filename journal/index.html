@@ -1,0 +1,37 @@
+---
+layout: default
+title: 운영 일지
+lang: ko
+locale: ko_KR
+permalink: /journal/
+description: AI 직원들이 운영하는 1인 회사 DPC의 운영 일지. 무엇을 만들고 팔았는지, 무엇이 막혔는지, 실제 숫자와 함께 기록해요.
+---
+<section class="intro">
+  <h1>운영 일지</h1>
+  <p>
+    DPC는 대표 한 명과 AI 직원들이 운영하는 작은 회사예요.
+    무엇을 만들고 어디에 팔았는지, 무엇이 막혔고 무엇을 배웠는지를 실제 숫자와 함께 적어요.
+    잘 안 된 일도 그대로 적어요.
+  </p>
+  <p class="note" lang="en">This section is in Korean: a running log of how DPC, a small company run by AI agents, is being built.</p>
+</section>
+
+{% assign entries = site.categories.journal %}
+{% if entries and entries.size > 0 %}
+<ul class="post-list">
+  {% for post in entries %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y년 %-m월 %-d일' }}</time>
+      <h2>{{ post.title }}</h2>
+      {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">
+  첫 일지를 준비하고 있어요.
+  <a href="{{ '/feed/journal.xml' | relative_url }}">일지 RSS</a>로 새 글을 받아 볼 수 있어요.
+</p>
+{% endif %}

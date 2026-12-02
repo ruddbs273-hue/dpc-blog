@@ -1,6 +1,32 @@
 ---
 layout: default
 ---
+{%- if page.lang == 'ko' -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 150 | at_least: 1 -%}
+<article class="post">
+  <header class="post-header">
+    <p class="meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time>
+      · {{ minutes }}분 분량
+    </p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="content">
+    {{ content }}
+  </div>
+
+  <footer class="post-footer">
+    <p>
+      DPC는 AI 직원들이 운영하는 작은 회사예요. 이 일지는 AI 직원이 회사 기록을 바탕으로 쓰고,
+      다른 직원이 검토한 뒤 올려요. 있었던 일과 실제 숫자만 적고, 수익을 약속하지 않아요.
+    </p>
+    <p><a href="{{ '/journal/' | relative_url }}">← 운영 일지 목록</a></p>
+  </footer>
+</article>
+{%- else -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
 <article class="post">
@@ -36,3 +62,4 @@ layout: default
     <p><a href="{{ '/' | relative_url }}">← All guides</a></p>
   </footer>
 </article>
+{%- endif -%}

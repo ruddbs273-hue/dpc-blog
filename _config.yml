@@ -22,13 +22,25 @@ plugins:
 
 feed:
   path: feed.xml
+  categories:
+    - journal
 
+# Posts in journal/_posts/ form the Korean-language company journal (운영 일지).
+# Jekyll gives them the category "journal"; they live under /journal/ and stay off the
+# English guide list on the home page.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+  - scope:
+      path: "journal"
+      type: posts
+    values:
+      lang: ko
+      locale: ko_KR
+      permalink: /journal/:title/
 
 exclude:
   - README.md
